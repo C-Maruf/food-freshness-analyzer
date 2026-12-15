@@ -1,10 +1,14 @@
 # Food Freshness Analyzer
 
+
 Upload a photo of an apple, banana or orange and get **Fresh / Aging / Spoiled**, with the dark (bruised or rotting) patches highlighted.
 
 This is a learning project. Every file is commented so you can read it top to bottom and understand why each step exists, not just what it does.
 
 ![Demo: a rotten orange classified as Spoiled, dark spots in red](docs/demo.png)
+
+**🔗 Live demo:** https://food-freshness-analyzer-1-aooh.onrender.com
+*(Free hosting: the first analysis may take up to a minute while the server wakes up.)*
 
 ## How it fits together
 
@@ -104,6 +108,8 @@ backend/
 frontend/
   src/                   App.jsx, ResultCard.jsx, api.js, styles.css
 ```
+
+
 
 ## Credits
 
