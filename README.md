@@ -89,25 +89,6 @@ On a laptop CPU this takes about 25 minutes: roughly 20 for phase 1 and 5 for fi
 - **Backend:** `backend/Dockerfile` builds the C++ module and runs gunicorn. It works on Railway, Render or Fly.io. Set `ALLOWED_ORIGINS` to your frontend URL.
 - **Frontend:** deploy `frontend/` to Vercel or Netlify and set `VITE_API_URL` to your backend URL.
 
-## Things worth understanding (interview-style questions to answer yourself)
-
-1. Why is the train/test split done by photo rather than by crop? What number would you get if you split by crop, and why would it be misleading?
-2. Why train the head first with the backbone frozen, and only then unfreeze the top 30 layers with a 100× smaller learning rate?
-3. `base(x, training=False)`: why keep BatchNorm in inference mode during fine-tuning?
-4. Why does `Rescaling(1/127.5, offset=-1)` live inside the model instead of in `classifier.py`?
-5. `darkspot.cpp` fills holes in the fruit mask. Why does that matter for finding spots? (Hint: what is the saturation of a brown spot?)
-6. In `darkspot.py`, what goes wrong if you pass a NumPy array that isn't C-contiguous? How does the code avoid it?
-7. Why does the frontend abort the previous request when you pick a new photo?
-8. TFLite dropped accuracy by 0.6 points. What did quantization change, and when would you accept a bigger drop?
-
-## Exercises (roughly easiest first)
-
-1. **Test on real photos.** Take 10 photos of fruit in your kitchen, label them yourself, and measure accuracy. Compare it to 98%.
-2. **Fix a known C++ weakness.** Brown cracks on a bright yellow apple aren't dark enough relative to the fruit, so they're missed (try `JPEGImages/1409.jpg`). Grey mould has low saturation and gets left out of the fruit mask. Add a "browning" rule using hue, or use GrabCut for the mask.
-3. **Add a 4th output: fruit type.** The labels already contain apple / banana / orange. Add a second head and train both at once.
-4. **Grad-CAM.** Show which pixels the model looked at, next to the dark-spot overlay. Do they agree?
-5. **Multi-stage Docker build** to shrink the backend image.
-6. **Run the model in the browser** with TensorFlow.js or LiteRT for web, and compare it with server-side inference.
 
 ## Layout
 
