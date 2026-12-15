@@ -8,7 +8,7 @@ This is a learning project. Every file is commented so you can read it top to bo
 ![Demo: a rotten orange classified as Spoiled, dark spots in red](docs/demo.png)
 
 **🔗 Live demo:** https://food-freshness-analyzer-1-aooh.onrender.com
-*(Free hosting: the first analysis may take up to a minute while the server wakes up.)*
+
 
 ## How it fits together
 
